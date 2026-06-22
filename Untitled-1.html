@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOS Dépannage & Sécurité Windows</title>
+    <style>
+        :root {
+            --primary-color: #0078d4;
+            --secondary-color: #5c2d91;
+            --danger-color: #d13438;
+            --success-color: #107c41;
+            --bg-color: #e6f2ff;
+            --card-bg: #ffffff;
+            --text-color: #201f1e;
+            --accent-color: #ffb900;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            margin: 5px;
+            border-radius: 25px;
+            transition: background 0.3s, transform 0.2s;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        nav a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+            border-left: 5px solid transparent;
+            transition: border-color 0.3s;
+            scroll-margin-top: 90px;
+        }
+
+        section:hover {
+            border-left-color: var(--primary-color);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            padding-bottom: 15px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            font-size: 2.2rem;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 10px;
+            height: 40px;
+            background-color: var(--accent-color);
+            margin-right: 15px;
+            border-radius: 5px;
+        }
+
+        .security-header {
+            color: var(--danger-color);
+        }
+
+        .security-header::before {
+            background-color: var(--danger-color);
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            margin-top: 25px;
+            font-size: 1.5rem;
+        }
+
+        .step-list, .faq-list {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .step-list li {
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+            background-color: #f9f9f9;
+            padding: 15px 15px 15px 40px;
+            border-radius: 8px;
+        }
+
+        .step-list li::before {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--success-color);
+            font-size: 1.5rem;
+        }
+
+        .faq-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #fcfcfc;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            transition: box-shadow 0.3s;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .faq-question::before {
+            content: "?";
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            border-radius: 50%;
+            margin-right: 10px;
+            line-height: 25px;
+            font-weight: 900;
+        }
+
+        .command-box {
+            background-color: #2d2d2d;
+            color: #dcdcdc;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 1rem;
+            margin: 15px 0;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+            margin-top: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        input, textarea {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .link-box {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 1.2rem;
+        }
+
+        .link-box a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .link-box a:hover {
+            border-bottom-color: var(--primary-color);
+        }
+
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+            font-size: 1rem;
+        }
+
+        footer p {
+            margin: 0;
+            opacity: 0.8;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>SOS Dépannage & Sécurité Windows</h1>
+        <p>Guides d'expert, désinfection système et réponses à vos questions pour un PC performant</p>
+    </header>
+
+    <nav>
+        <a href="#presentation">Accueil</a>
+        <a href="#securite">Sécurité</a>
+        <a href="#diagnostic">Diagnostic</a>
+        <a href="#sauvegarde">Sauvegarde</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="container">
+
+        <section id="presentation">
+            <h2>Bienvenue sur le portail</h2>
+            <p>Retrouvez ici l'ensemble des procédures techniques validées en atelier pour diagnostiquer, réparer et sécuriser vos systèmes Windows 10 et Windows 11. Notre expertise au service de votre informatique.</p>
+            <div class="link-box">
+                <p>Découvrez notre site principal : <a href="https://jsmultimedias34.com/" target="_blank">jsmultimedias34.com</a></p>
+            </div>
+        </section>
+
+        <section id="securite">
+            <h2 class="security-header">Sécurité & Désinfection Système</h2>
+            <p>Les logiciels malveillants peuvent gravement compromettre la stabilité de votre PC et la sécurité de vos données. Suivez ce guide méthodique pour un nettoyage complet :</p>
+
+            <h3>1. Repérer un Cheval de Troie (Trojan)</h3>
+            <p>Restez vigilant face aux signes suspects : ralentissements inexpliqués, modification de fichiers sans votre accord, processus inconnus gourmands en ressources dans le <em>Gestionnaire des tâches</em> ou fenêtres de lignes de commande qui s'ouvrent brièvement au démarrage.</p>
+
+            <h3>2. Protocole de désinfection en Mode sans échec</h3>
+            <ul class="step-list">
+                <li><strong>Démarrage sécurisé :</strong> Redémarrez Windows en maintenant la touche <em>Maj (Shift)</em> enfoncée, puis allez dans Dépannage > Options avancées > Paramètres > Redémarrer > Touche 4 (Mode sans échec).</li>
+                <li><strong>Analyse hors-ligne :</strong> Utilisez des outils de suppression réputés (comme Malwarebytes ou Windows Defender Hors-ligne). Le mode sans échec empêche la majorité des malwares de se lancer, facilitant leur suppression définitive.</li>
+            </ul>
+
+            <h3>3. Verrouiller le Pare-feu Windows</h3>
+            <p>Bloquez les connexions réseau suspectes en accédant aux <em>Paramètres avancés du pare-feu</em>. Surveillez les règles de trafic sortant et désactivez les autorisations accordées aux applications inconnues ou obsolètes.</p>
+        </section>
+
+        <section id="diagnostic">
+            <h2>Outils de Diagnostic et Réparation Intégrés</h2>
+            <p>Windows propose des outils puissants pour analyser et réparer votre système. Utilisez l'<strong>Invite de commandes (en mode Administrateur)</strong> :</p>
+
+            <h3>Vérification des fichiers système (SFC)</h3>
+            <p>Scanne et répare les fichiers système corrompus ou manquants :</p>
+            <div class="command-box">sfc /scannow</div>
+
+            <h3>Réparation de l'image système (DISM)</h3>
+            <p>Si la commande SFC échoue, utilisez DISM pour restaurer les fichiers de l'image système Windows :</p>
+            <div class="command-box">DISM.exe /Online /Cleanup-image /Restorehealth</div>
+        </section>
+
+        <section id="sauvegarde">
+            <h2>Prévention : Sauvegarde des Données Importantes</h2>
+            <p>Un bon dépannage commence toujours par la sécurité des données utilisateur. Appliquez la règle du 3-2-1 pour une protection optimale :</p>
+            <ul class="step-list">
+                <li>Conservez au moins <strong>3 copies</strong> de vos données importantes.</li>
+                <li>Utilisez <strong>2 supports</strong> différents (Disque dur externe et clé USB).</li>
+                <li>Gardez <strong>1 copie</strong> hors de votre domicile (Stockage Cloud sécurisé).</li>
+            </ul>
+        </section>
+
+        <section id="faq">
+            <h2>Foire Aux Questions (FAQ)</h2>
+            <p>Retrouvez les solutions aux pannes les plus couramment signalées par nos clients en atelier :</p>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">Que faire en cas d'Écran Bleu répété (BSOD) ?</div>
+                    <div class="faq-answer">Analysez le code d'arrêt affiché (ex: <em>CRITICAL_PROCESS_DIED</em>). Pensez à désinstaller la dernière mise à jour de qualité ou le dernier pilote graphique installé juste avant l'apparition du problème.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Mon périphérique USB ou composant n'est pas reconnu ?</div>
+                    <div class="faq-answer">Faites un clic droit sur le bouton Démarrer et ouvrez le <em>Gestionnaire de périphériques</em>. Si un triangle jaune apparaît, faites un clic droit dessus pour "Mettre à jour le pilote" ou "Désinstaller l'appareil", puis redémarrez le PC.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Pourquoi mon navigateur web ouvre-t-il des publicités intempestives ?</div>
+                    <div class="faq-answer">Il s'agit souvent d'un adware ou d'une extension malveillante. Vérifiez la liste de vos extensions dans le navigateur et supprimez toutes celles que vous n'avez pas installées vous-même.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Demande d'Assistance</h2>
+            <p>Votre problème persiste ? Envoyez un message décrivant vos symptômes pour obtenir un premier diagnostic rapide de la part de nos techniciens.</p>
+
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Nom / Prénom :</label>
+                    <input type="text" id="name" name="name" required placeholder="Ex : Jean Dupont">
+                </div>
+                <div class="form-group">
+                    <label for="email">Adresse E-mail :</label>
+                    <input type="email" id="email" name="email" required placeholder="Ex : jean.dupont@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="message">Description de la panne (Symptômes, messages d'erreur) :</label>
+                    <textarea id="message" name="message" rows="6" required placeholder="Décrivez précisément votre problème..."></textarea>
+                </div>
+                <button type="submit">Envoyer la demande d'assistance</button>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 - Guide Dépannage Windows - Tous droits réservés.</p>
+        <p>Votre partenaire informatique pour un système sain et performant.</p>
+    </footer>
+
+</body>
+</html>
